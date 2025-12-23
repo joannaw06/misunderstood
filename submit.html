@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Become an Animal Defender! Submit a misunderstood animal and help spread the truth.">
+  <title>Become an Animal Defender — Misunderstood</title>
+  <link rel="stylesheet" href="design-system/main.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>">
+  <style>
+    /* Submit Page - Fun & Interactive Styles */
+
+    /* Hero Section */
+    /* submit-hero styles now handled by .page-header--submit */
+    .submit-hero {
+      /* Background removed - now handled by .page-header--submit */
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255,255,255,0.05) 0%, transparent 20%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .submit-hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: var(--spacing-sm) var(--spacing-lg);
+      border-radius: var(--border-radius-full);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--spacing-lg);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .submit-hero__title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-md);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      color: white;
+    }
+
+    .submit-hero__subtitle {
+      font-size: var(--font-size-xl);
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto var(--spacing-xl);
+      line-height: var(--line-height-relaxed);
+    }
+
+    /* Floating Stickers - Same as home page */
+    .sticker {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      opacity: 0.9;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(3px 5px 8px rgba(0,0,0,0.25));
+      pointer-events: auto;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: scale(1.1) translateY(0) rotate(0deg); }
+      50% { transform: scale(1.1) translateY(-12px) rotate(3deg); }
+    }
+
+    .sticker--1 { top: 10%; left: 3%; animation-delay: 0s; width: 65px; height: 65px; }
+    .sticker--2 { top: 15%; right: 5%; animation-delay: 0.5s; width: 60px; height: 60px; }
+    .sticker--3 { bottom: 25%; left: 5%; animation-delay: 1s; width: 55px; height: 55px; }
+    .sticker--4 { bottom: 15%; right: 3%; animation-delay: 1.5s; width: 65px; height: 65px; }
+    .sticker--5 { top: 50%; left: 2%; animation-delay: 2s; width: 70px; height: 70px; }
+    .sticker--6 { top: 45%; right: 2%; animation-delay: 2.5s; width: 75px; height: 75px; }
+
+    /* Form Stickers (decorative around form) - Make them interactive too */
+    .form-sticker {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      opacity: 0.9;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(3px 5px 8px rgba(0,0,0,0.25));
+      pointer-events: auto;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    .form-sticker--1 { top: 80px; right: -20px; animation-delay: 0s; }
+    .form-sticker--2 { top: 350px; left: -30px; animation-delay: 0.5s; }
+    .form-sticker--3 { bottom: 300px; right: -15px; animation-delay: 1s; }
+    .form-sticker--4 { bottom: 100px; left: -25px; animation-delay: 1.5s; }
+
+    /* Journey Steps */
+    .journey-steps {
+      display: flex;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      flex-wrap: wrap;
+      margin-top: var(--spacing-lg);
+    }
+
+    .journey-step {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      background: rgba(255,255,255,0.1);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--border-radius-full);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .journey-step__number {
+      width: 24px;
+      height: 24px;
+      background: white;
+      color: var(--color-header-bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-sm);
+    }
+
+    .journey-step__arrow {
+      color: rgba(255,255,255,0.5);
+      margin: 0 var(--spacing-xs);
+    }
+
+    /* Form Container */
+    .submit-form-wrapper {
+      position: relative;
+      max-width: 700px;
+      margin: -60px auto 0;
+      padding: 0 var(--spacing-md);
+    }
+
+    .submit-form.fun-form {
+      background: var(--color-bg, var(--tan));
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-2xl);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Form Section Headers */
+    .form-section-header {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 3px dashed var(--color-border);
+    }
+
+    .form-section-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #f2c14e 0%, #f5d78e 100%);
+      border-radius: var(--border-radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 12px rgba(242, 193, 78, 0.3);
+      flex-shrink: 0;
+    }
+
+    .form-section-icon--green {
+      background: linear-gradient(135deg, #15802b 0%, #1a9932 100%);
+      box-shadow: 0 4px 12px rgba(21, 128, 43, 0.3);
+    }
+
+    .form-section-icon--coral {
+      background: linear-gradient(135deg, #ef8a5a 0%, #f5a67a 100%);
+      box-shadow: 0 4px 12px rgba(239, 138, 90, 0.3);
+    }
+
+    .form-section-text h2 {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text);
+      margin: 0 0 var(--spacing-xs) 0;
+    }
+
+    .form-section-text p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-light);
+      margin: 0;
+    }
+
+    /* Fun Form Groups */
+    .fun-form .form-group {
+      position: relative;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .fun-form .form-label {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text);
+      margin-bottom: var(--spacing-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .label-icon {
+      font-size: 1.2rem;
+    }
+
+    .fun-form .form-input,
+    .fun-form .form-select,
+    .fun-form .form-textarea {
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      padding: var(--spacing-md);
+      font-size: var(--font-size-base);
+      transition: all 0.2s ease;
+    }
+
+    .fun-form .form-input:focus,
+    .fun-form .form-select:focus,
+    .fun-form .form-textarea:focus {
+      border-color: var(--color-header-bg);
+      box-shadow: 0 0 0 4px rgba(21, 128, 43, 0.1);
+      outline: none;
+    }
+
+    .fun-form .form-textarea {
+      min-height: 120px;
+    }
+
+    .fun-form .form-help {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-xs);
+      margin-top: var(--spacing-sm);
+      padding: var(--spacing-sm) var(--spacing-md);
+      background: var(--color-bg-alt);
+      border-radius: var(--border-radius-md);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-light);
+    }
+
+    .help-icon {
+      flex-shrink: 0;
+    }
+
+    /* Decorative Form Stickers - Same styling as other stickers */
+    .form-sticker {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      opacity: 0.9;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(3px 5px 8px rgba(0,0,0,0.25));
+      pointer-events: auto;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    .form-sticker--1 { top: 80px; right: -20px; animation-delay: 0s; }
+    .form-sticker--2 { top: 350px; left: -30px; animation-delay: 0.5s; }
+    .form-sticker--3 { bottom: 300px; right: -15px; animation-delay: 1s; }
+    .form-sticker--4 { bottom: 100px; left: -25px; animation-delay: 1.5s; }
+
+    /* Fun Divider */
+    .fun-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-md);
+      margin: var(--spacing-2xl) 0;
+      color: var(--color-text-light);
+    }
+
+    .fun-divider__line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+    }
+
+    .fun-divider__icon {
+      font-size: 1.5rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Submit Button */
+    .submit-actions {
+      text-align: center;
+      margin-top: var(--spacing-2xl);
+      padding-top: var(--spacing-xl);
+      border-top: 3px dashed var(--color-border);
+    }
+
+    .submit-actions__message {
+      font-size: var(--font-size-lg);
+      color: var(--color-text);
+      margin-bottom: var(--spacing-lg);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* Button styles are now handled in components.css for clean, structured look */
+
+    /* Success State */
+    .success-celebration {
+      display: none;
+      text-align: center;
+      padding: var(--spacing-3xl) var(--spacing-xl);
+      background: var(--color-bg, var(--tan));
+      border-radius: var(--border-radius-xl);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .success-celebration.show {
+      display: block;
+      animation: popIn 0.5s ease-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .success-badge {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #f2c14e 0%, #f5d78e 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-xl);
+      font-size: 4rem;
+      box-shadow: 0 10px 30px rgba(242, 193, 78, 0.4);
+      animation: badgePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .success-title {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-header-bg);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .success-subtitle {
+      font-size: var(--font-size-xl);
+      color: var(--color-text);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .success-message {
+      font-size: var(--font-size-base);
+      color: var(--color-text-light);
+      max-width: 400px;
+      margin: 0 auto var(--spacing-xl);
+      line-height: var(--line-height-relaxed);
+    }
+
+    .success-animals {
+      font-size: 2.5rem;
+      margin-bottom: var(--spacing-xl);
+      letter-spacing: var(--spacing-sm);
+    }
+
+    .success-actions {
+      display: flex;
+      gap: var(--spacing-md);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sticker { display: none; }
+      .form-sticker { display: none; }
+
+      .journey-steps {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .journey-step__arrow { display: none; }
+
+      .submit-form.fun-form {
+        padding: var(--spacing-lg);
+      }
+
+      .form-section-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .submit-actions {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-md);
+      }
+
+      .btn--reset-fun {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Site Header -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-logo">Misunderstood</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <nav id="main-nav" class="main-nav" role="navigation" aria-label="Main navigation">
+          <a href="index.html" class="main-nav__link">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+            </svg>
+            <span>Home</span>
+          </a>
+          <a href="browse.html" class="main-nav__link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 512 512" fill="currentColor">
+              <path d="M226.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5s.3-86.2 32.6-96.8s70.1 15.6 84.4 58.5zM100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.5-33.3S-2.7 179.3 21.8 165.3s59.7 .9 78.5 33.3zM69.2 401.2C121.6 259.9 214.7 224 256 224s134.4 35.9 186.8 177.2c3.6 9.7 5.2 20.1 5.2 30.5v1.6c0 25.8-20.9 46.7-46.7 46.7c-11.5 0-22.9-1.4-34-4.2l-88-22c-15.3-3.8-31.3-3.8-46.6 0l-88 22c-11.1 2.8-22.5 4.2-34 4.2C84.9 480 64 459.1 64 433.3v-1.6c0-10.4 1.6-20.8 5.2-30.5zM421.8 282.7c-24.5-14-29.1-51.7-10.2-84.1s54-47.3 78.5-33.3s29.1 51.7 10.2 84.1s-54 47.3-78.5 33.3zM310.1 189.7c-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5s46.9 53.9 32.6 96.8s-52.1 69.1-84.4 58.5z"/>
+            </svg>
+            <span>Browse</span>
+          </a>
+          <a href="quiz.html" class="main-nav__link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/>
+            </svg>
+            <span>Quiz</span>
+          </a>
+          <a href="collection.html" class="main-nav__link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4.86 8.86l-3 3.87L9 13.14 6 17h12l-3.86-5.14z"/>
+            </svg>
+            <span>Collection</span>
+          </a>
+          <a href="submit.html" class="main-nav__link" aria-current="page">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+            <span>Submit</span>
+          </a>
+          <a href="about.html" class="main-nav__link">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <span>About</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fun Hero Section -->
+  <section class="section section--sm page-header page-header--submit">
+    <!-- Floating Animal Stickers -->
+    <img src="images/animal sticks/batsticker.PNG" alt="" class="sticker sticker--1" aria-hidden="true">
+    <img src="images/animal sticks/sharksticker.PNG" alt="" class="sticker sticker--2" aria-hidden="true">
+    <img src="images/animal sticks/spidersticker.PNG" alt="" class="sticker sticker--3" aria-hidden="true">
+    <img src="images/animal sticks/snakesticker.PNG" alt="" class="sticker sticker--4" aria-hidden="true">
+    <img src="images/animal sticks/ratsticker.PNG" alt="" class="sticker sticker--5" aria-hidden="true">
+    <img src="images/animal sticks/wolfsticker.PNG" alt="" class="sticker sticker--6" aria-hidden="true">
+
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="submit-hero__badge">
+        <span>🛡️</span>
+        <span>Special Mission</span>
+      </div>
+      <h1 class="submit-hero__title">Become an Animal Defender!</h1>
+      <p class="submit-hero__subtitle">
+        Know an animal that gets a bad rap? Help us spread the truth!
+        Your discovery could teach thousands of kids the real facts.
+      </p>
+
+      <!-- Journey Steps -->
+      <div class="journey-steps">
+        <div class="journey-step">
+          <span class="journey-step__number">1</span>
+          <span>Pick Your Animal</span>
+        </div>
+        <span class="journey-step__arrow" aria-hidden="true">→</span>
+        <div class="journey-step">
+          <span class="journey-step__number">2</span>
+          <span>Bust the Myth</span>
+        </div>
+        <span class="journey-step__arrow" aria-hidden="true">→</span>
+        <div class="journey-step">
+          <span class="journey-step__number">3</span>
+          <span>Earn Your Badge!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Submit Form -->
+  <main class="section" role="main" style="padding-top: 0;">
+    <div class="submit-form-wrapper">
+      <!-- Decorative Stickers -->
+      <img src="images/animal sticks/vulturesticker.PNG" alt="" class="form-sticker form-sticker--1" aria-hidden="true">
+      <img src="images/animal sticks/hyenasticker.PNG" alt="" class="form-sticker form-sticker--2" aria-hidden="true">
+      <img src="images/animal sticks/opossumsticker.PNG" alt="" class="form-sticker form-sticker--3" aria-hidden="true">
+      <img src="images/animal sticks/batsticker.PNG" alt="" class="form-sticker form-sticker--4" aria-hidden="true">
+
+      <form id="submit-form" class="submit-form fun-form" novalidate>
+
+        <!-- Section 1: Animal Details -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <div class="form-section-icon">🔍</div>
+            <div class="form-section-text">
+              <h2>Step 1: Pick Your Animal</h2>
+              <p>Which misunderstood creature are you defending today?</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="animal-name" class="form-label">
+              <span class="label-icon">🏷️</span>
+              Animal Name <span class="form-required" aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="animal-name" name="animal-name" class="form-input"
+                   placeholder="e.g., Tarantula, Opossum, Vulture..."
+                   required minlength="2" aria-describedby="animal-name-error">
+            <span id="animal-name-error" class="form-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="scientific-name" class="form-label">
+              <span class="label-icon">🔬</span>
+              Scientific Name <span class="form-required" aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="scientific-name" name="scientific-name" class="form-input"
+                   placeholder="e.g., Theraphosidae, Didelphis virginiana..."
+                   required minlength="2" aria-describedby="scientific-name-error">
+            <span id="scientific-name-error" class="form-error" role="alert"></span>
+            <div class="form-help">
+              <span class="help-icon">💡</span>
+              <span>Tip: Look it up online! Scientific names are usually in Latin and italicized.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="category" class="form-label">
+              <span class="label-icon">📁</span>
+              What myth do people believe? <span class="form-required" aria-hidden="true">*</span>
+            </label>
+            <select id="category" name="category" class="form-select" required aria-describedby="category-error">
+              <option value="">Choose the type of myth...</option>
+              <option value="dangerous">🚨 "It's Dangerous!" — People think it will hurt them</option>
+              <option value="dirty-diseased">🦠 "It's Gross/Dirty!" — People think it spreads disease</option>
+              <option value="useless-nuisance">😤 "It's Annoying/Useless!" — People think it has no purpose</option>
+            </select>
+            <span id="category-error" class="form-error" role="alert"></span>
+          </div>
+        </div>
+
+        <!-- Fun Divider -->
+        <div class="fun-divider">
+          <span class="fun-divider__line"></span>
+          <span class="fun-divider__icon">🎯</span>
+          <span class="fun-divider__line"></span>
+        </div>
+
+        <!-- Section 2: Myth & Fact -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <div class="form-section-icon form-section-icon--green">💥</div>
+            <div class="form-section-text">
+              <h2>Step 2: Bust the Myth!</h2>
+              <p>Time to set the record straight with FACTS!</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="myth" class="form-label">
+              <span class="label-icon">❌</span>
+              The Myth (What do people wrongly believe?) <span class="form-required" aria-hidden="true">*</span>
+            </label>
+            <textarea id="myth" name="myth" class="form-textarea"
+                      placeholder="e.g., 'Bats will fly into your hair and get tangled!' or 'Opossums are aggressive and will attack you!'"
+                      required minlength="10" aria-describedby="myth-error"></textarea>
+            <span id="myth-error" class="form-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="fact" class="form-label">
+              <span class="label-icon">✅</span>
+              The TRUTH (What's the real fact?) <span class="form-required" aria-hidden="true">*</span>
+            </label>
+            <textarea id="fact" name="fact" class="form-textarea"
+                      placeholder="e.g., 'Bats have excellent echolocation and can easily avoid people! They're actually shy and helpful — one bat can eat 1,000 mosquitoes in an hour!'"
+                      required minlength="10" aria-describedby="fact-error"></textarea>
+            <span id="fact-error" class="form-error" role="alert"></span>
+            <div class="form-help">
+              <span class="help-icon">📚</span>
+              <span>Pro tip: Include a cool fact that will blow people's minds! The more surprising, the better.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fun Divider -->
+        <div class="fun-divider">
+          <span class="fun-divider__line"></span>
+          <span class="fun-divider__icon">⭐</span>
+          <span class="fun-divider__line"></span>
+        </div>
+
+        <!-- Section 3: Submitter Info -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <div class="form-section-icon form-section-icon--coral">🦸</div>
+            <div class="form-section-text">
+              <h2>Step 3: Claim Your Credit!</h2>
+              <p>Every Animal Defender deserves recognition!</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="submitter-name" class="form-label">
+              <span class="label-icon">✏️</span>
+              Your Name (or Nickname) <span class="form-required" aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="submitter-name" name="submitter-name" class="form-input"
+                   placeholder="e.g., Alex the Animal Expert, Spider Sam..."
+                   required minlength="2" aria-describedby="submitter-name-error">
+            <span id="submitter-name-error" class="form-error" role="alert"></span>
+          </div>
+
+        </div>
+
+        <!-- Submit Actions -->
+        <div class="submit-actions">
+          <p class="submit-actions__message">Ready to defend this animal? 🛡️</p>
+          <button type="submit" class="btn--submit">
+            <span>Submit & Earn Your Badge!</span>
+            <span aria-hidden="true">🏅</span>
+          </button>
+          <button type="reset" class="btn--reset-fun">Start Over</button>
+        </div>
+      </form>
+
+      <!-- Success Celebration -->
+      <div id="form-success" class="success-celebration" tabindex="-1" role="alert">
+        <div class="success-badge">🏆</div>
+        <h2 class="success-title">You Did It!</h2>
+        <p class="success-subtitle">You're Now an Official Animal Defender!</p>
+        <p class="success-message">
+          Your submission is saved and ready for review. Thanks for standing up for misunderstood animals — you're making the world a better place for them!
+        </p>
+        <div class="success-animals" aria-hidden="true">
+          🦇 🦈 🕷️ 🐍 🦂 🐺 🦎 🐝
+        </div>
+        <div class="success-actions">
+          <a href="browse.html" class="btn btn--primary btn--lg">Meet More Animals</a>
+          <button type="button" class="btn btn--outline btn--lg" onclick="resetAndShowForm()">Submit Another</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="site-footer__inner">
+        <p class="site-footer__text">© 2025 Misunderstood — Debunking Animal Myths</p>
+        <p class="site-footer__text">
+          <a href="about.html" class="site-footer__link">About</a> |
+          <a href="about.html#sources" class="site-footer__link">Sources</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/submit.js"></script>
+  <script>
+    // Helper function for "Submit Another" button
+    function resetAndShowForm() {
+      const form = document.getElementById('submit-form');
+      const success = document.getElementById('form-success');
+
+      if (form && success) {
+        success.classList.remove('show');
+        form.style.display = 'block';
+        form.reset();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Confetti celebration for successful submission!
+    function launchSubmitConfetti() {
+      const colors = ['#f2c14e', '#6b8c42', '#15802b', '#ef8a5a', '#96CEB4', '#f5d78e', '#2d5a3d'];
+      const confettiCount = 80;
+      const container = document.querySelector('.submit-form-wrapper');
+
+      for (let i = 0; i < confettiCount; i++) {
+        const confetti = document.createElement('div');
+        const isCircle = Math.random() > 0.5;
+        const size = Math.random() * 12 + 6;
+
+        confetti.style.cssText = `
+          position: fixed;
+          width: ${size}px;
+          height: ${size}px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          left: ${Math.random() * 100}vw;
+          top: -20px;
+          border-radius: ${isCircle ? '50%' : '2px'};
+          z-index: 10000;
+          pointer-events: none;
+          animation: confetti-fall-submit ${Math.random() * 2 + 2}s linear forwards;
+          animation-delay: ${Math.random() * 0.5}s;
+        `;
+        document.body.appendChild(confetti);
+
+        // Remove after animation
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    // Add confetti animation CSS
+    (function() {
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes confetti-fall-submit {
+          0% {
+            transform: translateY(0) rotate(0deg) scale(1);
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(100vh) rotate(720deg) scale(0.5);
+            opacity: 0;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    })();
+  </script>
+</body>
+</html>

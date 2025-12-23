@@ -1,0 +1,412 @@
+[
+  {
+    "id": "shark",
+    "name": "Great White Shark",
+    "scientificName": "Carcharodon carcharias",
+    "category": "dangerous",
+    "location": { "top": "75%", "left": "85%" },
+    "image": "images/sharks/shark.jpeg",
+    "cardImage": "images/Collectible Card/SharkCard.png",
+    "images": [
+      "images/sharks/shark.jpeg",
+      "images/sharks/whale-shark.jpg",
+      "images/sharks/24780011_edited.jpg",
+      "images/sharks/Shortfin-mako-shark-seas.jpeg",
+      "images/sharks/WEF_7206181_2.jpg"
+    ],
+    "quickFacts": [
+      "Sharks don't actually like how humans taste! When they bite, it's usually a case of mistaken identity - oops!",
+      "Sharks are like ocean doctors - they keep fish families healthy by catching sick or weak fish.",
+      "Here's a twist: sharks are more scared of us! Humans catch way more sharks than sharks ever bite humans."
+    ],
+    "howTheyHelp": [
+      "They keep the ocean balanced by being the top predator - without them, too many fish would eat all the coral!",
+      "Sharks have been around since before the dinosaurs. They're living fossils!"
+    ],
+    "myths": [
+      {
+        "myth": "Sharks hunt humans on purpose.",
+        "fact": "Nope! Sharks think surfers look like seals from below. Once they realize their mistake, they swim away super fast!"
+      },
+      {
+        "myth": "Getting rid of sharks makes swimming safer.",
+        "fact": "Actually, we need sharks! Without them, the whole ocean gets out of whack. Learning about sharks keeps us safer than fear does!"
+      }
+    ],
+    "funFact": "A shark can smell a single drop of blood in an Olympic-sized swimming pool!",
+    "sources": [
+      {
+        "title": "NOAA Fisheries — Shark Conservation",
+        "url": "https://www.fisheries.noaa.gov/topic/sharks"
+      },
+      {
+        "title": "National Geographic — Why Sharks Matter",
+        "url": "https://www.nationalgeographic.com/animals/article/sharks-facts"
+      }
+    ]
+  },
+  {
+    "id": "bat",
+    "name": "Little Brown Bat",
+    "scientificName": "Myotis lucifugus",
+    "category": "dirty-diseased",
+    "location": { "top": "28%", "left": "19%" },
+    "image": "images/bats/bat_feature.jpg",
+    "cardImage": "images/Collectible Card/BatCard.png",
+    "images": [
+      "images/bats/bat_feature.jpg",
+      "images/bats/bat-photo.jpg",
+      "images/bats/gettyimages-91484105.jpg",
+      "images/bats/bats-cv-1500x632.jpg.jpg",
+      "images/bats/5-Surprising-Ways-Bats-Help-the-Environment_WAWMNorthernLongearedBat_Michael_Druham.jpg"
+    ],
+    "quickFacts": [
+      "Less than 1 in 100 bats carry rabies - and they stay far away from people anyway!",
+      "One tiny bat can gobble up 1,000 mosquitoes in just ONE hour. Bug zappers wish they were this good!",
+      "Without bats, we wouldn't have bananas, mangoes, or chocolate! They help plants grow."
+    ],
+    "howTheyHelp": [
+      "Bats are nature's pest control - they eat tons of bugs that would otherwise munch on our crops!",
+      "They're amazing pollinators! Many plants only bloom at night, and bats help them make seeds."
+    ],
+    "myths": [
+      {
+        "myth": "All bats have rabies.",
+        "fact": "Super rare! Most bats are totally healthy. Just don't pick up any wild animals and you'll be fine!"
+      },
+      {
+        "myth": "Bats are just flying mice.",
+        "fact": "Mind = blown! Bats are actually more closely related to US (humans) than to mice!"
+      }
+    ],
+    "funFact": "Bats are the ONLY mammals that can truly fly. Flying squirrels just glide - bats are the real deal!",
+    "sources": [
+      {
+        "title": "Bat Conservation International — Rabies Facts",
+        "url": "https://www.batcon.org/about-bats/bats-101/"
+      },
+      {
+        "title": "U.S. Geological Survey — Bat Benefits",
+        "url": "https://www.usgs.gov/news/bat-benefits"
+      }
+    ]
+  },
+  {
+    "id": "wolf",
+    "name": "Gray Wolf",
+    "scientificName": "Canis lupus",
+    "category": "dangerous",
+    "location": { "top": "20%", "left": "16%" },
+    "image": "images/wolves/gray-wolf-colorado-nc-jt-200107_hpMain.jpg",
+    "cardImage": "images/Collectible Card/WolfCard.png",
+    "images": [
+      "images/wolves/gray-wolf-colorado-nc-jt-200107_hpMain.jpg",
+      "images/wolves/52014798407_5bd16e058d_b-1.jpg"
+    ],
+    "quickFacts": [
+      "Wild wolves are super shy around people - they'd rather run away than say hi!",
+      "Wolves are amazing parents! The whole pack helps raise the pups together.",
+      "A wolf's howl can be heard from 10 miles away. That's like howling from one end of town to the other!"
+    ],
+    "howTheyHelp": [
+      "Wolves keep deer and elk moving, which lets trees and plants grow back. They literally reshape forests!",
+      "When wolves hunt, they leave leftovers that feed eagles, ravens, and even bears. Sharing is caring!"
+    ],
+    "myths": [
+      {
+        "myth": "Wolves attack people all the time.",
+        "fact": "In real life, wolf attacks on humans are super, super rare. Wolves are way more scared of you!"
+      },
+      {
+        "myth": "Wolves destroy all the farm animals.",
+        "fact": "Weather and sickness actually cause way more problems for farmers than wolves ever do."
+      }
+    ],
+    "funFact": "Wolves can run up to 40 miles per hour - that's faster than the fastest human on Earth!",
+    "sources": [
+      {
+        "title": "International Wolf Center — Wolf Facts",
+        "url": "https://wolf.org/wolf-info/basic-wolf-info/"
+      },
+      {
+        "title": "National Park Service — Wolves and Ecosystems",
+        "url": "https://www.nps.gov/articles/000/wolves-and-ecosystems.htm"
+      }
+    ]
+  },
+  {
+    "id": "vulture",
+    "name": "Turkey Vulture",
+    "scientificName": "Cathartes aura",
+    "category": "dirty-diseased",
+    "location": { "top": "48%", "left": "53%" },
+    "image": "images/vultures/griffon-vulture.jpeg",
+    "cardImage": "images/Collectible Card/VultureCard.png",
+    "images": [
+      "images/vultures/griffon-vulture.jpeg",
+      "images/vultures/Subramanian-Vultures-03.jpeg",
+      "images/vultures/Cinereous-Vulture-and-Griffon-Vulture-feeding-c-Bruno-Berthemy.jpg",
+      "images/vultures/NO1X5976-2-928x609-1.jpg",
+      "images/vultures/6b855940-81cf-11f0-b1b7-d5227004453f.jpg"
+    ],
+    "quickFacts": [
+      "Vultures have super-powered stomachs! They can eat stuff that would make any other animal sick.",
+      "They're nature's cleanup crew - without them, the world would be way stinkier and germier!",
+      "Vultures can soar for hours without flapping their wings. Talk about energy-efficient!"
+    ],
+    "howTheyHelp": [
+      "They clean up dead animals before germs can spread. Vultures are basically nature's sanitation workers!",
+      "By eating things other animals can't, they stop diseases from spreading to people and pets."
+    ],
+    "myths": [
+      {
+        "myth": "Vultures spread disease everywhere.",
+        "fact": "It's the opposite! Their super-strong stomach acid destroys germs. They STOP diseases from spreading!"
+      },
+      {
+        "myth": "Vultures attack healthy animals.",
+        "fact": "Vultures only eat animals that have already died. They're not hunters - they're recyclers!"
+      }
+    ],
+    "funFact": "Vultures pee on their own legs! It sounds gross, but it actually kills bacteria and keeps them cool.",
+    "sources": [
+      {
+        "title": "Audubon Society — Turkey Vulture",
+        "url": "https://www.audubon.org/field-guide/bird/turkey-vulture"
+      },
+      {
+        "title": "Cornell Lab — Vulture Ecology",
+        "url": "https://www.allaboutbirds.org/guide/Turkey_Vulture/overview"
+      }
+    ]
+  },
+  {
+    "id": "opossum",
+    "name": "Virginia Opossum",
+    "scientificName": "Didelphis virginiana",
+    "category": "dirty-diseased",
+    "location": { "top": "32%", "left": "22%" },
+    "image": "images/oppossums/opossum.png",
+    "cardImage": "images/Collectible Card/OpposumCard.png",
+    "images": [
+      "images/oppossums/opossum.png",
+      "images/oppossums/Opossum-2-.jpeg",
+      "images/oppossums/large.jpg",
+      "images/oppossums/opossum.jpg.jpeg",
+      "images/oppossums/RS46293_2024_03_27 Skookum-3_ohi.jpg"
+    ],
+    "quickFacts": [
+      "Opossums eat up to 5,000 ticks per year! They're like tiny tick-destroying machines!",
+      "When scared, opossums \"play dead\" - they even drool and smell bad to trick predators. Oscar-worthy acting!",
+      "Opossums are super clean! They spend tons of time grooming themselves, just like cats."
+    ],
+    "howTheyHelp": [
+      "By eating SO many ticks, opossums help protect people and pets from Lyme disease!",
+      "They also eat cockroaches, snails, and slugs - all the pests we don't want around."
+    ],
+    "myths": [
+      {
+        "myth": "Opossums are dirty, mean animals.",
+        "fact": "They're actually super clean AND super shy! They'd rather play dead than fight anyone."
+      },
+      {
+        "myth": "Opossums spread rabies.",
+        "fact": "Almost never! Opossums have a lower body temperature than most mammals, so rabies doesn't like living in them."
+      }
+    ],
+    "funFact": "Opossums are North America's ONLY marsupial! That means they carry babies in a pouch, just like kangaroos!",
+    "sources": [
+      {
+        "title": "National Wildlife Federation — Opossum Facts",
+        "url": "https://www.nwf.org/Educational-Resources/Wildlife-Guide/Mammals/Opossum"
+      },
+      {
+        "title": "Cary Institute — Do Opossums Kill Ticks?",
+        "url": "https://www.caryinstitute.org/news-insights/feature/do-opossums-kill-ticks"
+      }
+    ]
+  },
+  {
+    "id": "spider",
+    "name": "House Spider",
+    "scientificName": "Parasteatoda tepidariorum",
+    "category": "dangerous",
+    "location": { "top": "26%", "left": "51%" },
+    "image": "images/spiders/Spider-Body-1-Factfile_BBC-Earth-Factfiles-.jpeg",
+    "cardImage": "images/Collectible Card/SpiderCarrd.png",
+    "images": [
+      "images/spiders/Spider-Body-1-Factfile_BBC-Earth-Factfiles-.jpeg",
+      "images/spiders/harmless_house_spiders_dangerous_venomous_spiders.jpg",
+      "images/spiders/university-of-galway-r.jpg",
+      "images/spiders/Curtain-web-spider-family-Dipluridae.jpeg",
+      "images/spiders/closeup-female-spider-tarantula-lasiodora-600nw-1353778946.jpeg"
+    ],
+    "quickFacts": [
+      "Most house spiders couldn't hurt you even if they tried - their venom is way too weak for humans!",
+      "Spiders are amazing engineers! Some spider silk is stronger than steel of the same thickness.",
+      "You're never more than a few feet from a spider (don't worry, they're ignoring you!)."
+    ],
+    "howTheyHelp": [
+      "Spiders eat mosquitoes, flies, and other annoying bugs. They're like having free pest control!",
+      "Without spiders, we'd be overrun by insects. They eat BILLIONS of bugs every year worldwide."
+    ],
+    "myths": [
+      {
+        "myth": "House spiders are super dangerous.",
+        "fact": "Most are totally harmless! They're way more scared of you than you are of them."
+      },
+      {
+        "myth": "You should squish spiders when you see them.",
+        "fact": "Spiders are helpers! They catch flies and mosquitoes. Maybe just move them outside instead?"
+      }
+    ],
+    "funFact": "Spiders can't eat solid food! They have to turn their prey into liquid before slurping it up. Weird, right?",
+    "sources": [
+      {
+        "title": "Smithsonian — Spider Myths",
+        "url": "https://www.si.edu/spotlight/spiders"
+      },
+      {
+        "title": "University of California IPM — Spiders",
+        "url": "https://ipm.ucanr.edu/PMG/PESTNOTES/pn7442.html"
+      }
+    ]
+  },
+  {
+    "id": "hyena",
+    "name": "Spotted Hyena",
+    "scientificName": "Crocuta crocuta",
+    "category": "dangerous",
+    "location": { "top": "58%", "left": "53%" },
+    "image": "images/hyena/hyena-1.jpg",
+    "cardImage": "images/Collectible Card/HyenaCard.png",
+    "images": [
+      "images/hyena/hyena-1.jpg",
+      "images/hyena/01-hyenas-nationalgeographic_1742911.jpeg",
+      "images/hyena/featured_art_hyena_istock.jpeg",
+      "images/hyena/hyena-teeth-cropped-c415fbf.jpeg",
+      "images/hyena/images.jpg"
+    ],
+    "quickFacts": [
+      "Plot twist: Hyenas are more closely related to CATS than dogs! Mind blown!",
+      "Hyenas have the strongest bite of almost any mammal - they can crunch through bones like we eat chips!",
+      "Girl power! Hyena clans are led by females, and the girls are bigger and stronger than the boys."
+    ],
+    "howTheyHelp": [
+      "Hyenas clean up the savanna by eating leftovers from other predators. Nothing goes to waste!",
+      "They help keep other animal populations balanced - that's super important for healthy ecosystems."
+    ],
+    "myths": [
+      {
+        "myth": "Hyenas are cowardly scavengers who just steal food.",
+        "fact": "Hyenas are actually amazing hunters! They catch most of their own food - up to 95% of it!"
+      },
+      {
+        "myth": "Hyenas are dirty and gross.",
+        "fact": "Their powerful stomachs kill germs dead! They actually help keep nature clean."
+      }
+    ],
+    "funFact": "That famous hyena \"laugh\" is actually a sign of excitement or nervousness - not because something's funny!",
+    "sources": [
+      {
+        "title": "National Geographic — Spotted Hyena",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/spotted-hyena"
+      },
+      {
+        "title": "Smithsonian's National Zoo — Spotted Hyena",
+        "url": "https://nationalzoo.si.edu/animals/spotted-hyena"
+      }
+    ]
+  },
+  {
+    "id": "rat",
+    "name": "Brown Rat",
+    "scientificName": "Rattus norvegicus",
+    "category": "dirty-diseased",
+    "location": { "top": "28%", "left": "56%" },
+    "image": "images/rat/black-rat.jpeg",
+    "cardImage": "images/Collectible Card/RatCard.png",
+    "images": [
+      "images/rat/black-rat.jpeg",
+      "images/rat/CC-Rat-Banner.jpg",
+      "images/rat/Urban-rat-disease-scaled.jpg",
+      "images/rat/how-to-get-rid-of-rats-64994bc3bf2cc.jpeg"
+    ],
+    "quickFacts": [
+      "Rats are SUPER smart! They can learn tricks, solve puzzles, and even giggle when they play!",
+      "Rats are caring friends - they'll share food with other rats and even help free trapped buddies!",
+      "Pet rats can learn their names and come when called, just like dogs!"
+    ],
+    "howTheyHelp": [
+      "Rats have helped scientists discover life-saving medicines. They're heroes of medical research!",
+      "In nature, rats spread seeds and dig holes that help plants grow. They're tiny gardeners!"
+    ],
+    "myths": [
+      {
+        "myth": "Rats are dirty animals.",
+        "fact": "Rats are actually super clean! They spend hours grooming themselves every day, like cats do."
+      },
+      {
+        "myth": "All rats carry scary diseases.",
+        "fact": "With proper care, rats are safe pets! Wild rats in dirty areas can have germs, but that's about the environment, not the rats."
+      }
+    ],
+    "funFact": "Rats laugh! When scientists tickle rats, they make happy ultrasonic chirps that we can't even hear!",
+    "sources": [
+      {
+        "title": "Smithsonian Magazine — The Misunderstood Rat",
+        "url": "https://www.smithsonianmag.com/science-nature/the-lab-rat-180975536/"
+      },
+      {
+        "title": "National Geographic — Brown Rat",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-rat"
+      }
+    ]
+  },
+  {
+    "id": "snake",
+    "name": "Common Garter Snake",
+    "scientificName": "Thamnophis sirtalis",
+    "category": "dangerous",
+    "location": { "top": "48%", "left": "72%" },
+    "image": "images/snake/roughgreensnake_crop.jpg",
+    "cardImage": "images/Collectible Card/SnakeCard.png",
+    "images": [
+      "images/snake/roughgreensnake_crop.jpg",
+      "images/snake/boa-1024x535.jpg",
+      "images/snake/coralsnake.jpg",
+      "images/snake/rawImage.jpg",
+      "images/snake/resting-racer-picture-id801439690.jpg"
+    ],
+    "quickFacts": [
+      "Most snakes are harmless! Only about 15% of snake species can hurt humans with venom.",
+      "Snakes don't have eyelids - they sleep with their eyes open! Creepy cool!",
+      "Snakes smell with their tongues! That's why they flick them in and out so much."
+    ],
+    "howTheyHelp": [
+      "Snakes eat mice and rats that would otherwise eat our crops. They're farm heroes!",
+      "Without snakes, we'd have WAY more rodents everywhere. Snakes keep everything in balance."
+    ],
+    "myths": [
+      {
+        "myth": "All snakes are dangerous and should be killed.",
+        "fact": "Most snakes are harmless and helpful! Even venomous ones run away from people when they can."
+      },
+      {
+        "myth": "Snakes are slimy and aggressive.",
+        "fact": "Snake skin is actually dry and smooth - like leather! And they're super shy. They just want to be left alone."
+      }
+    ],
+    "funFact": "Snakes can go a whole year without eating! Some big snakes only need to eat 4-5 times a year.",
+    "sources": [
+      {
+        "title": "National Wildlife Federation — Snakes",
+        "url": "https://www.nwf.org/Educational-Resources/Wildlife-Guide/Reptiles/Snakes"
+      },
+      {
+        "title": "Smithsonian's National Zoo — Snakes",
+        "url": "https://nationalzoo.si.edu/animals/snakes"
+      }
+    ]
+  }
+]

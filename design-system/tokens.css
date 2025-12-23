@@ -1,0 +1,151 @@
+/* ============================================
+   TOKENS - Retro Zoo Theme (Greens & Tans)
+   ============================================ */
+
+:root {
+  /* ===========================================
+     RETRO ZOO PALETTE - Greens & Tans
+     =========================================== */
+
+  /* Greens */
+  --pine: #28422B;
+  --olive: #3F5A3C;
+  --moss: #6E8B4D;
+  --sage: #92A86C;
+
+  /* Tans */
+  --tan: #E9E1C7;
+  --sand: #D7CCAD;
+  --parchment: #F6F1E3;
+
+  /* Accents */
+  --rust: #C9693B;
+  --gold: #C7A455;
+
+  /* Text/Ink */
+  --ink: #1A1D17;
+
+  /* ===========================================
+     MAPPED COLORS - Nature/National Geographic Palette
+     =========================================== */
+  /* Primary Brand Colors - Deep Forest Green (replaces blue) */
+  --color-primary: #2E7D32; /* Deep Forest Green */
+  --color-primary-dark: #1B5E20; /* Darker Green for hover */
+  --color-primary-light: #4CAF50; /* Lighter Green for focus rings */
+  
+  /* Secondary & Accent - Mustard Yellow */
+  --color-secondary: #F2C14E; /* Mustard Yellow - matches accent */
+  --color-secondary-dark: #1B5E20; /* Use primary-dark for consistency */
+  --color-accent: #F2C14E; /* Mustard Yellow */
+  --color-accent-light: #F2C14E; /* Keep accent light same as accent */
+  
+  /* Text Colors */
+  --color-text: var(--ink);
+  --color-text-light: #4a4d47;
+  --color-text-inverse: #FFFFFF;
+  
+  /* Backgrounds - Warm Beige */
+  --color-bg: #FAF7F0; /* Warm Beige */
+  --color-bg-alt: #F0EBDF; /* Slightly darker beige */
+  --color-bg-dark: var(--pine);
+  --color-bg-card: var(--parchment);
+  
+  /* Borders */
+  --color-border: var(--pine);
+  --color-border-light: var(--sand);
+  
+  /* Semantic Colors */
+  --color-success: #2E7D32; /* Match Primary - Deep Forest Green */
+  --color-warning: var(--gold);
+  --color-error: var(--rust);
+  --color-info: #2E7D32; /* Use primary green */
+  
+  /* Category Colors */
+  --color-dangerous: var(--rust);
+  --color-dirty: var(--gold);
+  --color-nuisance: var(--olive);
+  
+  /* Header Colors */
+  --color-header-bg: #2E7D32; /* Match Primary - Deep Forest Green */
+  --color-header-text: #FFFFFF; /* White text on green header */
+  
+  /* Link & Button Colors */
+  --color-link: #2E7D32; /* Use primary green for links */
+  --color-btn-primary-bg: #2E7D32; /* Use primary green for primary buttons */
+
+  /* Card colors */
+  --card-ink: var(--ink);
+  --card-shadow-ink: var(--pine);
+  --card-paper: var(--parchment);
+  --card-paper-2: var(--sand);
+  --card-mustard: var(--gold);
+  --card-moss: var(--moss);
+  --card-teal: var(--olive);
+  --card-coral: var(--rust);
+
+  /* ===========================================
+     RETRO ZOO SHAPES & EFFECTS
+     =========================================== */
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --border-thick: 4px;
+  --shadow-1: 0 3px 0 rgba(26, 29, 23, 0.85);
+  --shadow-hover: 0 5px 0 rgba(26, 29, 23, 0.9);
+  --shadow-card-hover: 0 6px 0 rgba(26, 29, 23, 0.9);
+  --focus-ring: 4px solid var(--gold);
+
+  /* Typography - Kid-Friendly Scale */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-heading: 'Georgia', 'Times New Roman', serif;
+  --font-size-xs: 0.875rem; /* 14px - Minimum legible size */
+  --font-size-sm: 1rem; /* 16px - For secondary text */
+  --font-size-base: 1.125rem; /* 18px - Base size for accessibility */
+  --font-size-lg: 1.25rem; /* 20px - For intros/lead text */
+  --font-size-xl: 1.5rem; /* 24px - For card titles */
+  --font-size-2xl: 2rem; /* 32px - For section headings */
+  --font-size-3xl: 2.5rem; /* 40px */
+  --font-size-4xl: 3.5rem; /* 56px - For page titles */
+  --font-size-5xl: 4.5rem; /* 72px - For Hero display text */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 800; /* Extra Bold for chunky, fun look */
+  --font-weight-black: 800;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.6; /* More space between lines for kids */
+  --line-height-relaxed: 1.75;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+  --spacing-4xl: 6rem;
+
+  /* Layout */
+  --container-max-width: 1200px;
+  --container-padding: 1rem;
+  --border-radius-sm: 0.25rem;
+  --border-radius-md: 0.5rem;
+  --border-radius-lg: var(--radius-lg);
+  --border-radius-xl: var(--radius-lg);
+  --border-radius-full: var(--radius-pill);
+
+  /* Shadows */
+  --shadow-sm: var(--shadow-1);
+  --shadow-md: var(--shadow-1);
+  --shadow-lg: 0 4px 0 rgba(26, 29, 23, 0.85);
+  --shadow-xl: 0 5px 0 rgba(26, 29, 23, 0.85);
+
+  /* Motion & Layers */
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 250ms ease-in-out;
+  --transition-slow: 350ms ease-in-out;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal: 1040;
+}

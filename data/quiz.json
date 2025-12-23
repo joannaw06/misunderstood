@@ -1,0 +1,56 @@
+[
+  {
+    "question": "Sharks love to hunt and eat humans.",
+    "answer": "myth",
+    "explanation": "Nope! Sharks don't even like how we taste! When sharks bite people, it's usually because they thought we were a seal. Oops! Once they realize their mistake, they swim away fast.",
+    "animal": "shark"
+  },
+  {
+    "question": "Bats eat thousands of bugs every single night.",
+    "answer": "fact",
+    "explanation": "Yep, it's true! One little bat can eat over 1,000 mosquitoes in just ONE hour. They're like flying bug vacuums! Without bats, we'd have way more itchy mosquito bites.",
+    "animal": "bat"
+  },
+  {
+    "question": "House spiders are super dangerous to people.",
+    "answer": "myth",
+    "explanation": "Most house spiders are totally harmless! Their venom is way too weak to hurt humans. They're actually scared of YOU and just want to be left alone to catch flies.",
+    "animal": "spider"
+  },
+  {
+    "question": "Vultures help stop diseases from spreading.",
+    "answer": "fact",
+    "explanation": "Vultures are like nature's cleanup crew! Their super-strong stomach acid destroys germs that would make other animals sick. They actually STOP diseases, not spread them!",
+    "animal": "vulture"
+  },
+  {
+    "question": "Wolves attack people all the time.",
+    "answer": "myth",
+    "explanation": "Wild wolves are super shy around people! Wolf attacks on humans are incredibly rare. Wolves would much rather run away from you than come anywhere near you.",
+    "animal": "wolf"
+  },
+  {
+    "question": "Opossums eat thousands of ticks every year.",
+    "answer": "fact",
+    "explanation": "Opossums are tick-eating machines! They can gobble up 5,000 ticks per year, which helps protect people and pets from Lyme disease. Thanks, opossums!",
+    "animal": "opossum"
+  },
+  {
+    "question": "Hyenas only steal food from other animals.",
+    "answer": "myth",
+    "explanation": "Plot twist! Hyenas are actually amazing hunters. They catch up to 95% of their own food! Lions actually steal from THEM more often than the other way around.",
+    "animal": "hyena"
+  },
+  {
+    "question": "Rats can learn their names and come when called.",
+    "answer": "fact",
+    "explanation": "Rats are super smart! Pet rats can learn tricks, solve puzzles, and yes - come running when you call their name, just like dogs do!",
+    "animal": "rat"
+  },
+  {
+    "question": "Snakes are slimy and wet to touch.",
+    "answer": "myth",
+    "explanation": "Snake skin is actually completely dry and smooth - kind of like leather! They might look slimy, but they're not at all. Pretty cool, right?",
+    "animal": "snake"
+  }
+]

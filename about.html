@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join the Misunderstood crew and help save animals that everyone thinks are scary!">
+  <title>Join Our Mission — Misunderstood</title>
+  <link rel="stylesheet" href="design-system/main.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>">
+  <style>
+    /* About Page Fun Styles */
+    /* about-hero styles now handled by .page-header--about */
+    .about-hero {
+      /* Background removed - now handled by .page-header--about */
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.05) 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.05) 0%, transparent 25%);
+      pointer-events: none;
+    }
+
+    /* Floating Stickers - Same as home page */
+    .sticker {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      opacity: 0.9;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(3px 5px 8px rgba(0,0,0,0.25));
+      pointer-events: auto;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: scale(1.1) translateY(0) rotate(0deg); }
+      50% { transform: scale(1.1) translateY(-12px) rotate(3deg); }
+    }
+
+    .sticker--1 { top: 8%; left: 3%; animation-delay: 0s; width: 65px; height: 65px; }
+    .sticker--2 { top: 12%; right: 5%; animation-delay: 0.5s; width: 60px; height: 60px; }
+    .sticker--3 { bottom: 20%; left: 5%; animation-delay: 1s; width: 55px; height: 55px; }
+    .sticker--4 { bottom: 15%; right: 3%; animation-delay: 1.5s; width: 65px; height: 65px; }
+    .sticker--5 { top: 45%; left: 2%; animation-delay: 2s; width: 70px; height: 70px; }
+    .sticker--6 { top: 50%; right: 2%; animation-delay: 2.5s; width: 75px; height: 75px; }
+
+    .about-hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: var(--spacing-sm) var(--spacing-lg);
+      border-radius: var(--radius-pill);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--spacing-lg);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .about-hero__title {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-md);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      color: white;
+    }
+
+    .about-hero__subtitle {
+      font-size: var(--font-size-xl);
+      opacity: 0.95;
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: var(--line-height-relaxed);
+    }
+
+    /* Mission Cards */
+    .mission-section {
+      padding: var(--spacing-3xl) 0;
+    }
+
+    .mission-card {
+      background: var(--parchment);
+      border: var(--border-thick) solid var(--pine);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      text-align: center;
+      box-shadow: var(--shadow-1);
+      transition: transform 0.3s ease;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .mission-card__icon {
+      font-size: 4rem;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .mission-card__title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--pine);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .mission-card__text {
+      color: var(--ink);
+      line-height: var(--line-height-relaxed);
+    }
+
+    /* Animal Parade */
+    .animal-parade {
+      background: linear-gradient(180deg, var(--sand) 0%, var(--tan) 100%);
+      border-top: var(--border-thick) solid var(--pine);
+      border-bottom: var(--border-thick) solid var(--pine);
+      padding: var(--spacing-3xl) 0;
+      overflow: hidden;
+    }
+
+    .parade-title {
+      text-align: center;
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .parade-title h2 {
+      color: var(--pine);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .parade-title p {
+      color: var(--ink);
+      font-size: var(--font-size-lg);
+    }
+
+    .parade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--spacing-lg);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .parade-animal {
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .parade-animal:hover {
+      transform: scale(1.1) rotate(-3deg);
+    }
+
+    .parade-animal__image {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: var(--border-thick) solid var(--pine);
+      margin: 0 auto var(--spacing-sm);
+      box-shadow: var(--shadow-1);
+      background: var(--parchment);
+    }
+
+    .parade-animal__name {
+      font-weight: var(--font-weight-bold);
+      color: var(--pine);
+      font-size: var(--font-size-sm);
+    }
+
+    .parade-animal__emoji {
+      font-size: 1.5rem;
+    }
+
+    /* Promise Section */
+    .promise-section {
+      background: var(--parchment);
+      border: var(--border-thick) solid var(--pine);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-2xl);
+      margin: var(--spacing-3xl) 0;
+      box-shadow: var(--shadow-1);
+      text-align: center;
+    }
+
+    .promise-section__title {
+      color: var(--pine);
+      margin-bottom: var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+    }
+
+    .promise-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+      text-align: left;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .promise-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      background: var(--sand);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--pine);
+    }
+
+    .promise-item__icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .promise-item__text {
+      font-weight: var(--font-weight-semibold);
+      color: var(--ink);
+    }
+
+    /* Call to Action */
+    .cta-section {
+      text-align: center;
+      padding: var(--spacing-3xl) 0;
+      background: linear-gradient(135deg, var(--moss) 0%, var(--sage) 100%);
+      border-radius: var(--radius-lg);
+      border: var(--border-thick) solid var(--pine);
+      margin-bottom: var(--spacing-3xl);
+      box-shadow: var(--shadow-1);
+    }
+
+    .cta-section__title {
+      color: #0f160f;
+      margin-bottom: var(--spacing-md);
+      font-size: var(--font-size-3xl);
+    }
+
+    .cta-section__text {
+      color: #0f160f;
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--spacing-xl);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: var(--spacing-md);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-buttons .btn {
+      background: var(--parchment);
+      color: var(--pine);
+      border-color: var(--pine);
+    }
+
+    .cta-buttons .btn:hover {
+      background: var(--sand);
+    }
+
+    /* Sources Accordion */
+    .sources-toggle {
+      background: var(--sand);
+      border: var(--border-thick) solid var(--pine);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: var(--spacing-2xl);
+    }
+
+    .sources-toggle__header {
+      width: 100%;
+      background: var(--sand);
+      border: none;
+      padding: var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      color: var(--pine);
+    }
+
+    .sources-toggle__header:hover {
+      background: var(--sage);
+    }
+
+    .sources-toggle__icon {
+      transition: transform 0.3s ease;
+      font-size: var(--font-size-xl);
+    }
+
+    .sources-toggle[aria-expanded="true"] .sources-toggle__icon {
+      transform: rotate(180deg);
+    }
+
+    .sources-toggle__content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 var(--spacing-lg);
+      background: var(--parchment);
+    }
+
+    .sources-toggle[aria-expanded="true"] .sources-toggle__content {
+      max-height: 1000px;
+      padding: var(--spacing-lg);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sticker { display: none; }
+
+      .parade-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .parade-animal__image {
+        width: 70px;
+        height: 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Site Header -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-logo">Misunderstood</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <nav id="main-nav" class="main-nav" role="navigation" aria-label="Main navigation">
+          <a href="index.html" class="main-nav__link">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+            </svg>
+            <span>Home</span>
+          </a>
+          <a href="browse.html" class="main-nav__link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 512 512" fill="currentColor">
+              <path d="M226.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5s.3-86.2 32.6-96.8s70.1 15.6 84.4 58.5zM100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.5-33.3S-2.7 179.3 21.8 165.3s59.7 .9 78.5 33.3zM69.2 401.2C121.6 259.9 214.7 224 256 224s134.4 35.9 186.8 177.2c3.6 9.7 5.2 20.1 5.2 30.5v1.6c0 25.8-20.9 46.7-46.7 46.7c-11.5 0-22.9-1.4-34-4.2l-88-22c-15.3-3.8-31.3-3.8-46.6 0l-88 22c-11.1 2.8-22.5 4.2-34 4.2C84.9 480 64 459.1 64 433.3v-1.6c0-10.4 1.6-20.8 5.2-30.5zM421.8 282.7c-24.5-14-29.1-51.7-10.2-84.1s54-47.3 78.5-33.3s29.1 51.7 10.2 84.1s-54 47.3-78.5 33.3zM310.1 189.7c-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5s46.9 53.9 32.6 96.8s-52.1 69.1-84.4 58.5z"/>
+            </svg>
+            <span>Browse</span>
+          </a>
+          <a href="quiz.html" class="main-nav__link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/>
+            </svg>
+            <span>Quiz</span>
+          </a>
+          <a href="collection.html" class="main-nav__link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4.86 8.86l-3 3.87L9 13.14 6 17h12l-3.86-5.14z"/>
+            </svg>
+            <span>Collection</span>
+          </a>
+          <a href="submit.html" class="main-nav__link">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+            <span>Submit</span>
+          </a>
+          <a href="about.html" class="main-nav__link" aria-current="page">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <span>About</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fun Hero Section -->
+  <section class="section section--sm page-header page-header--about">
+    <!-- Floating Stickers -->
+    <img src="images/animal sticks/batsticker.PNG" alt="" class="sticker sticker--1" aria-hidden="true">
+    <img src="images/animal sticks/sharksticker.PNG" alt="" class="sticker sticker--2" aria-hidden="true">
+    <img src="images/animal sticks/spidersticker.PNG" alt="" class="sticker sticker--3" aria-hidden="true">
+    <img src="images/animal sticks/wolfsticker.PNG" alt="" class="sticker sticker--4" aria-hidden="true">
+    <img src="images/animal sticks/snakesticker.PNG" alt="" class="sticker sticker--5" aria-hidden="true">
+    <img src="images/animal sticks/hyenasticker.PNG" alt="" class="sticker sticker--6" aria-hidden="true">
+
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="about-hero__badge">
+        <span>🛡️</span>
+        <span>Animal Defenders HQ</span>
+      </div>
+      <h1 class="about-hero__title">We're On a Mission!</h1>
+      <p class="about-hero__subtitle">
+        Some animals get a BAD RAP. People think they're scary, gross, or dangerous.
+        But guess what? They're actually AMAZING — and they need YOUR help!
+      </p>
+    </div>
+  </section>
+
+  <main class="section" role="main">
+    <div class="container">
+
+      <!-- What We Do Cards -->
+      <section class="mission-section" aria-labelledby="mission-heading">
+        <h2 id="mission-heading" class="text-center mb-xl" style="color: var(--pine);">What We Do</h2>
+        <div class="grid grid--3">
+          <div class="mission-card">
+            <div class="mission-card__icon">🔍</div>
+            <h3 class="mission-card__title">Find the Truth</h3>
+            <p class="mission-card__text">
+              We dig up REAL facts from scientists to find out what's actually true about these animals!
+            </p>
+          </div>
+          <div class="mission-card">
+            <div class="mission-card__icon">💥</div>
+            <h3 class="mission-card__title">Bust the Myths</h3>
+            <p class="mission-card__text">
+              Sharks eat people? Bats are blind? WRONG! We smash those fake stories with science!
+            </p>
+          </div>
+          <div class="mission-card">
+            <div class="mission-card__icon">💚</div>
+            <h3 class="mission-card__title">Spread the Love</h3>
+            <p class="mission-card__text">
+              When people learn the truth, they stop being scared and start being amazed!
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Animal Parade -->
+    <section class="animal-parade" aria-labelledby="animals-heading">
+      <div class="container">
+        <div class="parade-title">
+          <h2 id="animals-heading">Meet the Misunderstood Crew!</h2>
+          <p>These animals need defenders like YOU. Click any friend to learn their story!</p>
+        </div>
+        <div class="parade-grid" id="animal-parade">
+          <!-- Will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Our Promise -->
+      <section class="promise-section" aria-labelledby="promise-heading">
+        <h2 id="promise-heading" class="promise-section__title">
+          <span>🤝</span> Our Promise to You
+        </h2>
+        <div class="promise-list">
+          <div class="promise-item">
+            <span class="promise-item__icon">📚</span>
+            <span class="promise-item__text">Every fact comes from real scientists and experts</span>
+          </div>
+          <div class="promise-item">
+            <span class="promise-item__icon">🎯</span>
+            <span class="promise-item__text">We make learning fun with quizzes and cards to collect</span>
+          </div>
+          <div class="promise-item">
+            <span class="promise-item__icon">🌍</span>
+            <span class="promise-item__text">We show you why these animals matter to our planet</span>
+          </div>
+          <div class="promise-item">
+            <span class="promise-item__icon">🦸</span>
+            <span class="promise-item__text">You become an Animal Defender by spreading the word!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action -->
+      <section class="cta-section" aria-labelledby="cta-heading">
+        <h2 id="cta-heading" class="cta-section__title">Ready to Be a Hero?</h2>
+        <p class="cta-section__text">
+          Every animal you learn about is one more friend you can defend. Let's go!
+        </p>
+        <div class="cta-buttons">
+          <a href="browse.html" class="btn btn--lg">Meet the Animals</a>
+          <a href="quiz.html" class="btn btn--lg">Test Your Knowledge</a>
+        </div>
+      </section>
+
+      <!-- Collapsible Sources -->
+      <div class="sources-toggle" id="sources" aria-expanded="false">
+        <button class="sources-toggle__header" onclick="toggleSources()">
+          <span>📖 Where We Get Our Facts (For Grown-Ups)</span>
+          <span class="sources-toggle__icon">▼</span>
+        </button>
+        <div class="sources-toggle__content">
+          <p class="mb-md" style="color: var(--color-text-light);">
+            All our information comes from trusted scientists and organizations:
+          </p>
+          <ul class="sources-list">
+            <li class="sources-list__item"><strong>National Geographic</strong> — Wildlife experts</li>
+            <li class="sources-list__item"><strong>Smithsonian Institution</strong> — Science research</li>
+            <li class="sources-list__item"><strong>National Wildlife Federation</strong> — Conservation</li>
+            <li class="sources-list__item"><strong>Bat Conservation International</strong> — Bat experts</li>
+            <li class="sources-list__item"><strong>International Wolf Center</strong> — Wolf research</li>
+            <li class="sources-list__item"><strong>NOAA Fisheries</strong> — Ocean science</li>
+          </ul>
+          <p class="mt-lg" style="font-size: var(--font-size-sm); color: var(--color-text-light);">
+            Each animal page lists specific sources for every fact. We believe in showing our work!
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="site-footer__inner">
+        <p class="site-footer__text">© 2025 Misunderstood — Helping Misunderstood Animals</p>
+        <p class="site-footer__text">
+          <a href="about.html" class="site-footer__link">About</a> |
+          <a href="about.html#sources" class="site-footer__link">Sources</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Populate animal parade
+    document.addEventListener('DOMContentLoaded', async function() {
+      const paradeContainer = document.getElementById('animal-parade');
+      if (!paradeContainer) return;
+
+      try {
+        const animals = await Misunderstood.fetchAnimals();
+        const emojis = {
+          'shark': '🦈',
+          'bat': '🦇',
+          'wolf': '🐺',
+          'vulture': '🦅',
+          'opossum': '🐭',
+          'spider': '🕷️',
+          'hyena': '🐕',
+          'rat': '🐀',
+          'snake': '🐍'
+        };
+
+        paradeContainer.innerHTML = animals.map(animal => `
+          <a href="detail.html?id=${animal.id}" class="parade-animal">
+            <img src="${animal.image}" alt="${animal.name}" class="parade-animal__image" loading="lazy">
+            <div class="parade-animal__name">
+              <span class="parade-animal__emoji">${emojis[animal.id] || '🐾'}</span>
+              ${animal.name.split(' ')[0]}
+            </div>
+          </a>
+        `).join('');
+      } catch (error) {
+        console.error('Error loading animals:', error);
+      }
+    });
+
+    // Toggle sources section
+    function toggleSources() {
+      const sourcesSection = document.getElementById('sources');
+      const isExpanded = sourcesSection.getAttribute('aria-expanded') === 'true';
+      sourcesSection.setAttribute('aria-expanded', !isExpanded);
+    }
+  </script>
+</body>
+</html>
